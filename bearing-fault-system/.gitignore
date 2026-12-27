@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.pytest-of-*/
+pytest-of-SAD/
+.ruff_cache/
+
+# Local environments
+.venv/
+.venv-app/
+
+# Build and temporary output
+build/
+dist/
+.tmp/
+tmp*/
+torchinductor_*/
+
+# IDE（PyCharm 打开项目后会自动生成，不入库）
+.idea/
+*.iml
+
+# Local datasets and generated intermediates
+data/raw/
+data/processed/
+reports/
+*.csv
+*.npz
+
+# Keep source, models, docs and lock files tracked
+!models/
+!models/*.onnx
+!models/*.json
+!docs/
+!requirements-*.lock

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>轴承故障诊断与寿命预测</title>
+  <link rel="stylesheet" href="bearing.css">
+</head>
+<body>
+<main>
+  <h1>轴承故障诊断与寿命预测</h1>
+  <p class="muted">离线单文件版。首次诊断或预测时需要加载内嵌模型。</p>
+  <section id="diagnosis">
+    <h2>振动文件与故障诊断</h2>
+    <form>
+      <div class="drop-zone">
+        <p>将 MAT、XLS、XLSX 或 CSV 文件拖到这里</p>
+        <label class="picker">选择文件<input name="file" type="file" accept=".mat,.xls,.xlsx,.csv" multiple></label>
+        <label class="picker">选择文件夹<input type="file" webkitdirectory multiple></label>
+        <button type="button" class="clear-files" disabled>清空列表</button>
+        <span class="file-count" aria-live="polite">尚未选择文件</span>
+      </div>
+      <div class="field-grid">
+        <label>当前文件<select name="active" disabled></select></label>
+        <label>采样率 (Hz)，缺失时使用<input name="fs" type="number" min="0" step="any"></label>
+        <label>诊断转速 (rpm)，选填覆盖<input name="rpm" type="number" min="0" step="any"></label>
+      </div>
+      <div class="actions">
+        <button type="button" id="plot" disabled>绘制波形</button>
+        <button type="button" id="diagnose-one" disabled>诊断当前文件</button>
+        <button type="submit" id="diagnose-batch" disabled>运行批量诊断</button>
+      </div>
+    </form>
+    <p role="status"></p>
+    <div id="waveforms" hidden>
+      <p id="wave-meta" class="muted"></p>
+      <figure><figcaption>时域波形</figcaption><canvas role="img" aria-label="时域波形"></canvas></figure>
+      <figure><figcaption>FFT 频谱</figcaption><canvas role="img" aria-label="FFT 频谱"></canvas></figure>
+      <figure><figcaption>包络谱（0–2 kHz 解调，显示到 1 kHz）</figcaption><canvas role="img" aria-label="包络谱"></canvas></figure>
+    </div>
+    <div class="table-wrap" hidden>
+      <table><thead><tr><th scope="col">文件</th><th scope="col">诊断状态</th><th scope="col">结论 / 提示</th></tr></thead><tbody></tbody></table>
+    </div>
+    <pre aria-label="当前文件诊断详情" hidden></pre>
+  </section>
+  <section id="rul">
+    <h2>剩余寿命预测</h2>
+    <form>
+      <div class="drop-zone">
+        <p>拖入同一轴承的 PRONOSTIA <code>acc_*.csv</code> 文件，可附带 <code>temp_*.csv</code></p>
+        <label class="picker">选择文件<input name="files" type="file" accept=".csv" multiple></label>
+        <label class="picker">选择文件夹<input type="file" webkitdirectory multiple></label>
+        <button type="button" class="clear-files" disabled>清空列表</button>
+        <span class="file-count" aria-live="polite">尚未选择文件</span>
+      </div>
+      <label>工况<select name="condition">
+        <option value="">未知</option><option>1</option><option>2</option><option>3</option>
+      </select></label>
+      <button type="submit" disabled>运行预测</button>
+    </form>
+    <p role="status"></p>
+    <pre aria-label="寿命预测结果" hidden></pre>
+  </section>
+</main>
+</body>
+</html>

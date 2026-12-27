@@ -1,0 +1,5 @@
+# 服务器生产部署额外依赖（Waitress WSGI 服务器）
+waitress>=3.0,<4
+
+# Linux 可选：gunicorn（必须单 worker，见 README_DEPLOY.md）
+# gunicorn>=21.0,<24

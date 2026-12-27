@@ -1,0 +1,279 @@
+{
+  "feature_names": [
+    "mean",
+    "std",
+    "rms",
+    "peak",
+    "peak2peak",
+    "kurtosis",
+    "skewness",
+    "crest",
+    "impulse",
+    "clearance",
+    "shape",
+    "spectral_centroid",
+    "msf",
+    "freq_variance",
+    "bpfo_ratio",
+    "bpfi_ratio",
+    "bsf_ratio",
+    "ftf_ratio"
+  ],
+  "mean": [
+    0.012601248217790023,
+    0.32961255805880835,
+    0.33062488844605026,
+    2.0111388357180235,
+    3.8603562948557917,
+    9.0131659987962,
+    0.0021432878775018275,
+    5.809360361873136,
+    9.047470222053258,
+    11.9867684969146,
+    1.4732815695463792,
+    2511.6951443128373,
+    7782113.498588866,
+    1132967.7251074344,
+    0.0032670677578589386,
+    0.008341123368741665,
+    0.0007111532668426544,
+    4.437793767798771e-05
+  ],
+  "std": [
+    0.021129616781948517,
+    0.25030708058406037,
+    0.25018095163236187,
+    1.6081509180369224,
+    3.1194265705722874,
+    7.954405768544543,
+    0.15690471206970186,
+    2.2785875875209087,
+    5.175272756121689,
+    7.9983095853735,
+    0.2592452837317124,
+    583.5522903020274,
+    2405084.1366722723,
+    352829.2090965304,
+    0.008217352346679913,
+    0.012145007485159643,
+    0.0018816878238110048,
+    0.00014098104030116292
+  ],
+  "state_classes": [
+    "0",
+    "1",
+    "2",
+    "3"
+  ],
+  "size_classes": [
+    "0",
+    "1",
+    "2"
+  ],
+  "train": {
+    "n_records": 42,
+    "n_windows": 1426,
+    "n_rows_used": 2403
+  },
+  "augment_48k": true,
+  "test": {
+    "n_records": 14,
+    "n_windows": 496,
+    "state_acc": 0.998,
+    "state_macro_f1": 0.998,
+    "size_acc": 1.0,
+    "size_macro_f1": 1.0
+  },
+  "state_report": {
+    "Normal": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 118.0
+    },
+    "IR": {
+      "precision": 1.0,
+      "recall": 0.9886363636363636,
+      "f1-score": 0.9942857142857143,
+      "support": 88.0
+    },
+    "OR": {
+      "precision": 0.9950980392156863,
+      "recall": 1.0,
+      "f1-score": 0.9975429975429976,
+      "support": 203.0
+    },
+    "Ball": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 87.0
+    },
+    "accuracy": 0.9979838709677419,
+    "macro avg": {
+      "precision": 0.9987745098039216,
+      "recall": 0.9971590909090909,
+      "f1-score": 0.997957177957178,
+      "support": 496.0
+    },
+    "weighted avg": {
+      "precision": 0.9979937539531941,
+      "recall": 0.9979838709677419,
+      "f1-score": 0.9979805874160713,
+      "support": 496.0
+    }
+  },
+  "size_report": {
+    "0.007 in": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 146.0
+    },
+    "0.014 in": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 87.0
+    },
+    "0.021 in": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 145.0
+    },
+    "0.028 in": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 0.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1-score": 0.75,
+      "support": 378.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 378.0
+    }
+  },
+  "per_record": [
+    {
+      "rel": "Ball/0007/B007_0.mat",
+      "kind": "Ball",
+      "load_hp": 0,
+      "n_windows": 29,
+      "state_acc": 1.0,
+      "size_acc": 1.0
+    },
+    {
+      "rel": "Ball/0014/B014_1.mat",
+      "kind": "Ball",
+      "load_hp": 1,
+      "n_windows": 29,
+      "state_acc": 1.0,
+      "size_acc": 1.0
+    },
+    {
+      "rel": "Ball/0021/B021_2.mat",
+      "kind": "Ball",
+      "load_hp": 2,
+      "n_windows": 29,
+      "state_acc": 1.0,
+      "size_acc": 1.0
+    },
+    {
+      "rel": "Inner Race/0007/IR007_3.mat",
+      "kind": "IR",
+      "load_hp": 3,
+      "n_windows": 30,
+      "state_acc": 0.9667,
+      "size_acc": 1.0
+    },
+    {
+      "rel": "Inner Race/0014/IR014_0.mat",
+      "kind": "IR",
+      "load_hp": 0,
+      "n_windows": 29,
+      "state_acc": 1.0,
+      "size_acc": 1.0
+    },
+    {
+      "rel": "Inner Race/0021/IR021_1.mat",
+      "kind": "IR",
+      "load_hp": 1,
+      "n_windows": 29,
+      "state_acc": 1.0,
+      "size_acc": 1.0
+    },
+    {
+      "rel": "Normal Baseline/normal_2.mat",
+      "kind": "Normal",
+      "load_hp": 2,
+      "n_windows": 118,
+      "state_acc": 1.0
+    },
+    {
+      "rel": "Outer Race/Centered/0007/OR007@6_3.mat",
+      "kind": "OR@6",
+      "load_hp": 3,
+      "n_windows": 29,
+      "state_acc": 1.0,
+      "size_acc": 1.0
+    },
+    {
+      "rel": "Outer Race/Centered/0014/OR014@6_0.mat",
+      "kind": "OR@6",
+      "load_hp": 0,
+      "n_windows": 29,
+      "state_acc": 1.0,
+      "size_acc": 1.0
+    },
+    {
+      "rel": "Outer Race/Centered/0021/OR021@6_1.mat",
+      "kind": "OR@6",
+      "load_hp": 1,
+      "n_windows": 29,
+      "state_acc": 1.0,
+      "size_acc": 1.0
+    },
+    {
+      "rel": "Outer Race/Opposite/0007/OR007@12_3.mat",
+      "kind": "OR@12",
+      "load_hp": 3,
+      "n_windows": 29,
+      "state_acc": 1.0,
+      "size_acc": 1.0
+    },
+    {
+      "rel": "Outer Race/Opposite/0021/OR021@12_0.mat",
+      "kind": "OR@12",
+      "load_hp": 0,
+      "n_windows": 29,
+      "state_acc": 1.0,
+      "size_acc": 1.0
+    },
+    {
+      "rel": "Outer Race/Orthogonal/0007/145.mat",
+      "kind": "OR@3",
+      "load_hp": 1,
+      "n_windows": 29,
+      "state_acc": 1.0,
+      "size_acc": 1.0
+    },
+    {
+      "rel": "Outer Race/Orthogonal/0021/248.mat",
+      "kind": "OR@3",
+      "load_hp": 2,
+      "n_windows": 29,
+      "state_acc": 1.0,
+      "size_acc": 1.0
+    }
+  ],
+  "note": "RF 的类别标签是字符串（与 STATE_NAMES/SIZE_NAMES 对应）；标准化统计量只取自训练集，推理必须复用。"
+}

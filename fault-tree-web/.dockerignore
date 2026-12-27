@@ -1,0 +1,15 @@
+__pycache__
+*.pyc
+*.pyo
+venv
+.idea
+.git
+.gitignore
+代码说明_*.md
+代码审阅总结.md
+dist
+*.zip
+tests
+.pytest_cache
+logs
+_backup_before_review_fix

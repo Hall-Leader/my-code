@@ -1,0 +1,73 @@
+{
+  "oof_source": {
+    "n_records": 42,
+    "n_windows": 1426,
+    "note": "训练池 42 条记录三折样本外预测（每折在折内训练集重估归一化统计量）"
+  },
+  "frozen_params": {
+    "cnn_temperature": 1.1592,
+    "rf_temperature": 0.3015,
+    "weight_cnn": 0.4592,
+    "weight_rf": 0.5408,
+    "oof_nll_cnn": 0.0446,
+    "oof_nll_rf": 0.0379
+  },
+  "test_ece_independent": {
+    "cnn_before": 0.0046,
+    "cnn_after": 0.0058,
+    "rf_before": 0.0604,
+    "rf_after": 0.0027
+  },
+  "test_nll_independent": {
+    "cnn_before": 0.0074,
+    "cnn_after": 0.0088,
+    "rf_before": 0.0659,
+    "rf_after": 0.0031
+  },
+  "test_rules_equal": {
+    "rule": "equal-weight",
+    "state_acc": 1.0,
+    "weighted_maxprob_rule_acc": 1.0,
+    "maxprob_rule_acc": 1.0,
+    "n_disagreements": 2,
+    "n_correct_cnn": 495,
+    "n_correct_rf": 495,
+    "n_correct_rule": 496
+  },
+  "test_rules_oof_weighted": {
+    "rule": "OOF-NLL-inverse weighted",
+    "state_acc": 1.0,
+    "weighted_maxprob_rule_acc": 1.0,
+    "maxprob_rule_acc": 1.0,
+    "n_disagreements": 2,
+    "n_correct_cnn": 495,
+    "n_correct_rf": 495,
+    "n_correct_rule": 496
+  },
+  "test_rules_uncalibrated": {
+    "rule": "uncalibrated equal-weight",
+    "state_acc": 1.0,
+    "weighted_maxprob_rule_acc": 1.0,
+    "maxprob_rule_acc": 1.0,
+    "n_disagreements": 2,
+    "n_correct_cnn": 495,
+    "n_correct_rf": 495,
+    "n_correct_rule": 496
+  },
+  "test_crossfit_on_test_reference": {
+    "cnn_temps": [
+      0.4544,
+      0.2
+    ],
+    "rf_temps": [
+      0.2,
+      0.2
+    ],
+    "state_acc": 1.0
+  },
+  "mcnemar_independent_vs_cnn": {
+    "b": 0,
+    "c": 1,
+    "exact_p": 1.0
+  }
+}

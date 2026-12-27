@@ -1,0 +1,96 @@
+{
+  "fixed_test_train42_baseline": {
+    "cnn_state": 0.998,
+    "cnn_size": 0.9894,
+    "cnn_joint": 0.9899,
+    "rf_state": 0.998,
+    "rf_size": 1.0,
+    "rf_joint": 0.998
+  },
+  "fixed_test_train28_folds": [
+    {
+      "tag": "fixed_test_train28_fold1",
+      "n_train_records": 28,
+      "n_val_records": 14,
+      "cnn_state": 1.0,
+      "cnn_size": 0.9101,
+      "cnn_joint": 0.9315,
+      "rf_state": 1.0,
+      "rf_size": 0.9947,
+      "rf_joint": 0.996
+    },
+    {
+      "tag": "fixed_test_train28_fold2",
+      "n_train_records": 28,
+      "n_val_records": 14,
+      "cnn_state": 0.9859,
+      "cnn_size": 0.8889,
+      "cnn_joint": 0.9052,
+      "rf_state": 0.998,
+      "rf_size": 0.9947,
+      "rf_joint": 0.994
+    },
+    {
+      "tag": "fixed_test_train28_fold3",
+      "n_train_records": 28,
+      "n_val_records": 14,
+      "cnn_state": 1.0,
+      "cnn_size": 0.955,
+      "cnn_joint": 0.9657,
+      "rf_state": 0.9879,
+      "rf_size": 0.9286,
+      "rf_joint": 0.9335
+    }
+  ],
+  "fixed_test_train28_mean": {
+    "cnn_state": 0.9953,
+    "cnn_size": 0.918,
+    "cnn_joint": 0.9341,
+    "rf_state": 0.9953,
+    "rf_size": 0.9727,
+    "rf_joint": 0.9745
+  },
+  "alt_test_train28_folds": [
+    {
+      "tag": "alt_test_train28_fold1",
+      "n_train_records": 28,
+      "n_val_records": 14,
+      "cnn_state": 1.0,
+      "cnn_size": 0.9125,
+      "cnn_joint": 0.9243,
+      "rf_state": 1.0,
+      "rf_size": 1.0,
+      "rf_joint": 1.0
+    },
+    {
+      "tag": "alt_test_train28_fold2",
+      "n_train_records": 28,
+      "n_val_records": 14,
+      "cnn_state": 0.9576,
+      "cnn_size": 0.8462,
+      "cnn_joint": 0.8828,
+      "rf_state": 0.9919,
+      "rf_size": 0.9841,
+      "rf_joint": 0.9818
+    },
+    {
+      "tag": "alt_test_train28_fold3",
+      "n_train_records": 28,
+      "n_val_records": 14,
+      "cnn_state": 1.0,
+      "cnn_size": 0.8674,
+      "cnn_joint": 0.899,
+      "rf_state": 0.9717,
+      "rf_size": 0.9496,
+      "rf_joint": 0.9414
+    }
+  ],
+  "alt_test_train28_mean": {
+    "cnn_state": 0.9859,
+    "cnn_size": 0.8754,
+    "cnn_joint": 0.902,
+    "rf_state": 0.9879,
+    "rf_size": 0.9779,
+    "rf_joint": 0.9744
+  }
+}

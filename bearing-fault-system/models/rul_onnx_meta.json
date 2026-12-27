@@ -1,0 +1,229 @@
+{
+  "seq_len": 64,
+  "n_features": 7,
+  "hidden": 64,
+  "layers": 2,
+  "feature_names": [
+    "rms_h",
+    "rms_v",
+    "rms_mean",
+    "peak_h",
+    "kurt_h",
+    "crest_h",
+    "temp"
+  ],
+  "norm": {
+    "mean": [
+      0.5284640192985535,
+      0.5278162956237793,
+      0.5281389355659485,
+      2.7556071281433105,
+      2.5052976608276367,
+      5.02506160736084,
+      111.11283874511719
+    ],
+    "std": [
+      0.40426352620124817,
+      0.3464093506336212,
+      0.34509754180908203,
+      3.1229262351989746,
+      10.360468864440918,
+      2.1397407054901123,
+      14.406539916992188
+    ]
+  },
+  "temp_default": 111.33999633789062,
+  "temp_source": "训练集温度中位数（缺温度时的填补值）",
+  "exp_threshold": 1.8288359642028809,
+  "error_band_h": [
+    {
+      "segment": "寿命 0~70%（中前期）",
+      "n": 74,
+      "mad_h": 0.098,
+      "mae_h": 0.1786,
+      "p80_h": 0.3058
+    },
+    {
+      "segment": "寿命 70~90%（退化可见）",
+      "n": 21,
+      "mad_h": 0.0966,
+      "mae_h": 0.1173,
+      "p80_h": 0.1643
+    },
+    {
+      "segment": "寿命 90~100%（末期）",
+      "n": 11,
+      "mad_h": 0.0416,
+      "mae_h": 0.0623,
+      "p80_h": 0.0743
+    },
+    {
+      "segment": "整体",
+      "n": 106,
+      "mad_h": 0.0789,
+      "mae_h": 0.1544,
+      "p80_h": 0.2347
+    }
+  ],
+  "expected_error_h": [
+    {
+      "scope": "全量（各模型自己的有效行）",
+      "segment": "整体",
+      "n": 13266,
+      "mae_h": 1.3608,
+      "rmse_h": 1.8633
+    },
+    {
+      "scope": "全量（各模型自己的有效行）",
+      "segment": "寿命 0~70%（中前期）",
+      "n": 11213,
+      "mae_h": 1.3054
+    },
+    {
+      "scope": "全量（各模型自己的有效行）",
+      "segment": "寿命 70~90%（退化可见）",
+      "n": 1870,
+      "mae_h": 1.6008
+    },
+    {
+      "scope": "全量（各模型自己的有效行）",
+      "segment": "寿命 90~100%（末期）",
+      "n": 183,
+      "mae_h": 2.3058
+    }
+  ],
+  "source_ckpt": "rul_lstm.pt",
+  "source_ckpt_mtime": 1792289480.982,
+  "source_ckpt_size": 222033,
+  "inputs": [
+    "features"
+  ],
+  "outputs": [
+    "rul_norm"
+  ],
+  "intervals_reference": [
+    {
+      "segment": "寿命 0~70%（中前期）",
+      "n_used": 74,
+      "q10_h": -0.4215,
+      "q90_h": 0.0248
+    },
+    {
+      "segment": "寿命 70~90%（退化可见）",
+      "n_used": 21,
+      "q10_h": -0.2574,
+      "q90_h": -0.0004
+    },
+    {
+      "segment": "寿命 90~100%（末期）",
+      "n_used": 11,
+      "q10_h": -0.0416,
+      "q90_h": 0.1074
+    }
+  ],
+  "interval_calibration": {
+    "status": "validated",
+    "method": "bearing_max_absolute_error",
+    "source": "PRONOSTIA Test_set fixed bearing split",
+    "target_coverage": 0.8,
+    "selection": "predicted_life_fraction",
+    "n_used": 7251,
+    "n_groups": 6,
+    "groups": [
+      "Bearing1_3",
+      "Bearing1_4",
+      "Bearing1_6",
+      "Bearing2_3",
+      "Bearing2_4",
+      "Bearing2_6"
+    ],
+    "segments": [
+      {
+        "segment": "0~70%",
+        "n_used": 5914,
+        "n_groups": 6,
+        "source": "segment_bearings",
+        "offset_low_h": -4.5648,
+        "offset_high_h": 4.5648
+      },
+      {
+        "segment": "70~90%",
+        "n_used": 547,
+        "n_groups": 6,
+        "source": "segment_bearings",
+        "offset_low_h": -4.5759,
+        "offset_high_h": 4.5759
+      },
+      {
+        "segment": "90~100%",
+        "n_used": 790,
+        "n_groups": 6,
+        "source": "segment_bearings",
+        "offset_low_h": -4.5827,
+        "offset_high_h": 4.5827
+      }
+    ],
+    "validation": {
+      "n": 6015,
+      "coverage": 0.9782211138819618,
+      "mean_width_h": 7.260407847049044,
+      "n_groups": 5,
+      "groups": [
+        "Bearing1_5",
+        "Bearing1_7",
+        "Bearing2_5",
+        "Bearing2_7",
+        "Bearing3_3"
+      ],
+      "segments": [
+        {
+          "segment": "0~70%",
+          "n": 4995,
+          "coverage": 0.9737737737737737,
+          "mean_width_h": 7.325255035035035
+        },
+        {
+          "segment": "70~90%",
+          "n": 935,
+          "coverage": 1.0,
+          "mean_width_h": 6.789024385026739
+        },
+        {
+          "segment": "90~100%",
+          "n": 85,
+          "coverage": 1.0,
+          "mean_width_h": 8.634900000000002
+        }
+      ],
+      "per_bearing": {
+        "Bearing1_5": {
+          "n": 2239,
+          "coverage": 1.0,
+          "mean_width_h": 8.808249620366233
+        },
+        "Bearing1_7": {
+          "n": 1439,
+          "coverage": 1.0,
+          "mean_width_h": 8.335252397498262
+        },
+        "Bearing2_5": {
+          "n": 1939,
+          "coverage": 0.9324394017534812,
+          "mean_width_h": 5.039227694687984
+        },
+        "Bearing2_7": {
+          "n": 109,
+          "coverage": 1.0,
+          "mean_width_h": 5.191996330275232
+        },
+        "Bearing3_3": {
+          "n": 289,
+          "coverage": 1.0,
+          "mean_width_h": 5.599529411764706
+        }
+      }
+    },
+    "model_signature": "cdb24b17edec675d95325feef87fd7702eeacef67f487debfae6e9fb8b73b8c3",
+    "limitation": "基于现有评估数据的分组验证；不代表全新现场数据的覆盖率保证。"
+  }
+}

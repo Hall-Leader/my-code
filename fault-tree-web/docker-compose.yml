@@ -1,0 +1,24 @@
+# 网页版故障树计算程序 - Docker Compose
+#
+# 安全默认（对应代码审阅 第 1 项）：
+#   端口默认只绑定宿主机回环地址 127.0.0.1，其他机器无法直接访问。
+#   需要局域网访问时：
+#       FTA_BIND=0.0.0.0 FTA_API_TOKEN=你的令牌 docker compose up -d
+#
+services:
+  fault-tree-web:
+    build: .
+    # 固定版本标签，避免 latest 漂移
+    image: fault-tree-web:1.0.1
+    container_name: fault-tree-web
+    ports:
+      - "${FTA_BIND:-127.0.0.1}:8000:8000"
+    environment:
+      # 容器内部需要监听 0.0.0.0 才能被端口映射访问；对外暴露范围由 FTA_BIND 控制
+      FTA_HOST: "0.0.0.0"
+      FTA_PORT: "8000"
+      FTA_THREADS: "4"
+      # 建议在 .env 中配置，不要写进版本库
+      FTA_API_TOKEN: "${FTA_API_TOKEN:-}"
+      FTA_SECRET_KEY: "${FTA_SECRET_KEY:-}"
+    restart: unless-stopped

@@ -1,0 +1,10 @@
+# 网页版故障树计算程序必需依赖（开发 / 运行）
+# 说明：这里使用上下界约束，便于在不同 Python / 操作系统上安装；
+#      生产环境需要可复现时请使用 requirements-lock.txt（已验证版本）。
+flask>=3.0,<4
+numpy>=1.26,<3
+opencv-python-headless>=4.9,<6
+rapidocr_onnxruntime>=1.2,<2
+
+# 可选：本地 YOLOv8 回退模型（不安装也能使用 OpenCV 几何识别）
+# ultralytics>=8.0,<9

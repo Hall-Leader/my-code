@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>网页版故障树计算程序（FreeFta 一致性内核）</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <!-- ===================== 后端连接失败遮罩（输出/提示代码） ===================== -->
+  <div id="netErrorMask" class="net-error-mask" style="display:none">
+    <div class="net-error-card">
+      <div class="net-error-icon">⚠</div>
+      <h2>无法连接计算后端服务</h2>
+      <p id="netErrorMsg">正在检测…</p>
+      <ol class="net-help">
+        <li>请确认已经启动后端：在 PyCharm 中运行 <b>app.py</b>，或运行 <b>start-server.bat</b>；</li>
+        <li>请通过浏览器访问 <b>http://127.0.0.1:8000</b>（不要直接双击 index.html 文件）；</li>
+        <li>如修改过端口，请确认地址端口与启动时使用的 FTA_PORT 一致；</li>
+        <li>其他终端访问请使用 <b>http://本机局域网IP:8000</b>，并放行 Windows 防火墙。</li>
+      </ol>
+      <button class="btn primary" id="btnRetryNet">重新连接</button>
+    </div>
+  </div>
+
+  <!-- ===================== 顶部标题栏 ===================== -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">FTA</div>
+      <div>
+        <h1>网页版故障树计算程序</h1>
+        <p>B/S 架构 · FreeFta 一致性算法 · 可视化建模 · AI 识图</p>
+      </div>
+    </div>
+    <div class="status" id="engineStatus">正在检查 AI 识图引擎…</div>
+  </header>
+
+  <!-- ===================== 按钮功能区（输入/交互代码） ===================== -->
+  <section class="toolbar">
+    <div class="tool-group">
+      <button class="btn primary" id="btnDemo" title="载入内置示例故障树">载入示例</button>
+      <button class="btn" id="btnAutoLayout" title="按叶子数量自动排列故障树">自动排列</button>
+      <button class="btn" id="btnSaveJson" title="下载当前模型为 JSON">导出模型 JSON</button>
+      <label class="btn file-btn">导入模型 JSON<input type="file" id="fileModel" accept=".json" hidden></label>
+    </div>
+
+    <!-- 导出：模型图片 / 计算结果文本，用户可选择格式 -->
+    <div class="tool-group export-group">
+      <span class="export-label">导出：</span>
+      <button class="btn" id="btnExportImage" title="将当前故障树模型导出为图片">导出故障树图片</button>
+      <select id="exportImageFormat" class="btn select-btn" title="选择图片格式">
+        <option value="png">PNG</option>
+        <option value="svg">SVG</option>
+      </select>
+      <button class="btn" id="btnExportResults" title="将已生成的计算结果导出为文本文件">导出计算结果 TXT</button>
+    </div>
+    <div class="tool-group">
+      <label class="btn upload-btn">📷 上传故障树图片（AI 识图）<input type="file" id="fileImage" accept="image/*" hidden></label>
+      <button class="btn" id="btnSampleImage" title="自动获取内置 FreeFta 风格示例图并交给 AI 识别">试识别示例图片</button>
+    </div>
+    <div class="tool-group">
+      <button class="btn" id="btnAddMiddle" title="为选中事件或顶事件添加中间事件">＋中间事件</button>
+      <button class="btn" id="btnAddBasic" title="为选中事件或顶事件添加底事件">＋底事件</button>
+      <button class="btn danger" id="btnDeleteSelected" title="删除当前选中事件">删除选中</button>
+      <button class="btn" id="btnAuthToken" style="display:none" title="设置 API 访问令牌">访问令牌</button>
+    </div>
+  </section>
+
+  <!-- ===================== 计算按钮功能区（计算代码入口） ===================== -->
+  <section class="toolbar calc-toolbar">
+    <button class="calc-btn" data-kind="cutsets">计算割集</button>
+    <button class="calc-btn" data-kind="mincutsets">计算最小割集</button>
+    <button class="calc-btn highlight" data-kind="topprobability">顶事件发生概率</button>
+    <button class="calc-btn" data-kind="structure">底事件结构重要度</button>
+    <button class="calc-btn" data-kind="probimportance">底事件概率重要度</button>
+    <button class="calc-btn highlight" data-kind="criticalimportance">底事件关键重要度</button>
+    <button class="calc-btn" data-kind="truthtable">底事件与顶事件真值表</button>
+  </section>
+
+  <!-- ===================== 建模区 + 说明面板 ===================== -->
+  <main class="workspace">
+    <section class="canvas-wrap" id="canvasWrap">
+      <div class="canvas-hint">左键拖动：移动事件/子树；拖到其他门节点上：改变父事件（FreeFta 拖动建树） · 右键：编辑菜单 · 滚轮缩放 · 空白处拖动平移</div>
+      <svg id="ftaCanvas" xmlns="http://www.w3.org/2000/svg" width="100%" height="720">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5"
+                  markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#546e7a"></path>
+          </marker>
+        </defs>
+        <rect class="canvas-bg" x="-20000" y="-20000" width="40000" height="40000"></rect>
+        <g id="edgeLayer"></g>
+        <g id="nodeLayer"></g>
+      </svg>
+      <div class="zoom-controls">
+        <button id="zoomIn" title="放大">＋</button>
+        <button id="zoomOut" title="缩小">－</button>
+        <button id="zoomFit" title="适应画布">⛶</button>
+      </div>
+    </section>
+
+    <aside class="side-panel">
+      <h3>当前模型</h3>
+      <div id="modelSummary" class="model-summary">加载中…</div>
+      <h3>操作说明</h3>
+      <ol>
+        <li>上传故障树图片，AI 自动识别结构；</li>
+        <li>缺少底事件概率时自动弹出补录窗口；</li>
+        <li>右键底事件可修改编号/概率；编号改为已有底事件编号时按共因事件处理，概率共享；</li>
+        <li>右键顶/中间事件可改门类型、增删子节点；拖动子事件到其他门节点可改变父事件；</li>
+        <li>编辑后模型自动同步到后端，再点击下方计算按钮。</li>
+      </ol>
+      <div class="missing-box" id="missingBox" style="display:none">
+        <b>⚠ 缺失概率的底事件：</b><span id="missingList"></span>
+        <button class="btn small" id="btnOpenProbModal">立即补录</button>
+      </div>
+      <div class="missing-box conflict-box" id="conflictBox" style="display:none">
+        <b>⚠ 检测到重复的顶/中间事件编号：</b><span id="conflictList"></span>
+        <p style="margin:6px 0 0;font-size:12px">
+          请右键对应节点选择“编辑事件编号 / 名称”手动修改；底事件编号重复属于共因事件，不需要在此修改。
+        </p>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ===================== 结果展示区（输出代码） ===================== -->
+  <section class="results-area" id="resultsArea">
+    <div class="results-header">
+      <h2>计算结果</h2>
+      <div class="tool-group" style="margin-left:auto">
+        <button class="btn small primary" id="btnExportAllResults">导出全部结果 TXT</button>
+        <button class="btn small" id="btnClearResults">清空结果</button>
+      </div>
+    </div>
+    <div id="resultsContainer" class="results-container">
+      <div class="empty-result">点击上方计算按钮，结果将直接显示在这里（文本可复制）。</div>
+    </div>
+  </section>
+
+  <!-- ===================== 自定义右键菜单 ===================== -->
+  <div id="contextMenu" class="context-menu" style="display:none">
+    <button data-act="rename">编辑事件编号 / 名称</button>
+    <button data-act="gate" id="menuGate">切换为或门</button>
+    <button data-act="addMiddle">添加中间事件子节点</button>
+    <button data-act="addBasic">添加底事件子节点</button>
+    <button data-act="prob">修改发生概率</button>
+    <button data-act="delete" class="danger">删除事件</button>
+  </div>
+
+  <!-- ===================== 概率输入弹窗（输入代码） ===================== -->
+  <div id="probModal" class="modal-mask" style="display:none">
+    <div class="modal">
+      <h3 id="probModalTitle">请补充底事件发生概率</h3>
+      <p class="modal-tip">请输入 0~1 之间的数值。图片已标注的概率会自动读取，无需重复填写。</p>
+      <div id="probModalBody" class="prob-list"></div>
+      <div class="modal-actions">
+        <button class="btn" id="probCancel">取消</button>
+        <button class="btn primary" id="probSubmit">提交概率并同步计算</button>
+      </div>
+      <div id="probError" class="modal-error"></div>
+    </div>
+  </div>
+
+  <!-- ===================== 通用编辑弹窗 ===================== -->
+  <div id="renameModal" class="modal-mask" style="display:none">
+    <div class="modal small-modal">
+      <h3 id="renameModalTitle">编辑事件</h3>
+      <label class="field-label">事件编号：
+        <input id="renameIdInput" type="text" maxlength="20" placeholder="例如 T、M1、X1">
+      </label>
+      <p class="modal-tip" style="margin-top:-6px">
+        底事件编号必须以 X 开头，例如 X1；中间事件以 M 开头，例如 M1；顶事件可用 T 或 A 编号。
+      </p>
+      <label class="field-label">事件名称：<input id="renameInput" type="text" maxlength="50"></label>
+      <div id="renameError" class="modal-error"></div>
+      <div class="modal-actions">
+        <button class="btn" id="renameCancel">取消</button>
+        <button class="btn primary" id="renameSubmit">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 访问令牌弹窗（服务端启用 FTA_API_TOKEN 时） ===================== -->
+  <div id="authModal" class="modal-mask" style="display:none">
+    <div class="modal small-modal">
+      <h3>需要访问令牌</h3>
+      <p class="modal-tip">服务器已启用 API 访问令牌（环境变量 FTA_API_TOKEN），请向管理员索取后填写。</p>
+      <label class="field-label">访问令牌：
+        <input id="authTokenInput" type="password" autocomplete="off" maxlength="200" placeholder="请输入访问令牌">
+      </label>
+      <div id="authError" class="modal-error"></div>
+      <div class="modal-actions">
+        <button class="btn" id="btnForgetToken">清除已保存令牌</button>
+        <button class="btn primary" id="authSubmit">保存并重载</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 提示条 ===================== -->
+  <div id="toast" class="toast"></div>
+
+  <script src="{{ url_for('static', filename='app.js') }}?v=20261018-security"></script>
+</body>
+</html>

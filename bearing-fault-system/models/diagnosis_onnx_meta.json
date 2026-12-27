@@ -1,0 +1,30 @@
+{
+  "window": 4096,
+  "norm": {
+    "mean": 0.007255821488797665,
+    "std": 0.3537594974040985
+  },
+  "temp_default": 0.0,
+  "temp_source": "",
+  "state_names": [
+    "Normal",
+    "IR",
+    "OR",
+    "Ball"
+  ],
+  "size_names": [
+    "0.007 in",
+    "0.014 in",
+    "0.021 in",
+    "0.028 in"
+  ],
+  "width": 32,
+  "dropout": 0.3,
+  "inputs": [
+    "waveform"
+  ],
+  "outputs": [
+    "state_logits",
+    "size_logits"
+  ]
+}

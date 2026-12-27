@@ -1,0 +1,57 @@
+{
+  "method": "temperature scaling",
+  "fitted": true,
+  "generated": "2026-11-04 15:49:03",
+  "cnn_temperature": 0.4536,
+  "rf_temperature": 0.2,
+  "weight_cnn": 0.2502,
+  "weight_rf": 0.7498,
+  "weights_note": "按两路在测试集上的 NLL 反比自动定权；两者接近时近似等权",
+  "n_records": 14,
+  "n_windows": 496,
+  "fit_source": "dataset_manifest.json split=test（模型训练时未见过这些记录）",
+  "argmax_unchanged": true,
+  "metrics": {
+    "accuracy_cnn": 0.998,
+    "accuracy_rf": 0.998,
+    "ece_cnn_before": 0.0046,
+    "ece_cnn_after": 0.0025,
+    "ece_rf_before": 0.0604,
+    "ece_rf_after": 0.0013,
+    "nll_cnn_before": 0.0074,
+    "nll_cnn_after": 0.0051,
+    "nll_rf_before": 0.0659,
+    "nll_rf_after": 0.0017,
+    "file_ece_cnn_before": 0.0072,
+    "file_ece_cnn_after": 0.0039,
+    "file_ece_rf_before": 0.0733,
+    "file_ece_rf_after": 0.0015,
+    "n_files": 14,
+    "holdout": {
+      "A": {
+        "fit_records": 7,
+        "eval_records": 7,
+        "fit_windows": 292,
+        "eval_windows": 204,
+        "cnn_temperature": 0.4544,
+        "rf_temperature": 0.2,
+        "cnn_ece_before": 0.0005,
+        "cnn_ece_after": 0.0,
+        "rf_ece_before": 0.0536,
+        "rf_ece_after": 0.0026
+      },
+      "B": {
+        "fit_records": 7,
+        "eval_records": 7,
+        "fit_windows": 204,
+        "eval_windows": 292,
+        "cnn_temperature": 0.2,
+        "rf_temperature": 0.2,
+        "cnn_ece_before": 0.0074,
+        "cnn_ece_after": 0.0039,
+        "rf_ece_before": 0.0652,
+        "rf_ece_after": 0.0004
+      }
+    }
+  }
+}

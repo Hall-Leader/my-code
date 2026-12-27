@@ -1,0 +1,350 @@
+{
+  "cnn_folds": [
+    {
+      "fold": 1,
+      "n_train_records": 28,
+      "n_val_records": 14,
+      "n_train_windows": 990,
+      "n_val_windows": 436,
+      "val_cells_covered": [
+        "Ball@0.007",
+        "Ball@0.014",
+        "Ball@0.021",
+        "IR@0.007",
+        "IR@0.014",
+        "IR@0.021",
+        "Normal@None",
+        "OR@12@0.007",
+        "OR@12@0.021",
+        "OR@3@0.007",
+        "OR@3@0.021",
+        "OR@6@0.007",
+        "OR@6@0.014",
+        "OR@6@0.021"
+      ],
+      "n_val_cells": 14,
+      "val_records": [
+        "Ball/0007/B007_1.mat",
+        "Ball/0014/B014_2.mat",
+        "Ball/0021/B021_3.mat",
+        "Inner Race/0007/IR007_0.mat",
+        "Inner Race/0014/IR014_2.mat",
+        "Inner Race/0021/IR021_3.mat",
+        "Normal Baseline/normal_0.mat",
+        "Outer Race/Centered/0007/OR007@6_2.mat",
+        "Outer Race/Centered/0014/OR014@6_1.mat",
+        "Outer Race/Centered/0021/OR021@6_2.mat",
+        "Outer Race/Opposite/0007/OR007@12_1.mat",
+        "Outer Race/Opposite/0021/OR021@12_3.mat",
+        "Outer Race/Orthogonal/0007/144.mat",
+        "Outer Race/Orthogonal/0021/247.mat"
+      ],
+      "state_accuracy": 1.0,
+      "state_macro_f1": 1.0,
+      "size_accuracy": 0.9125,
+      "size_n_windows": 377
+    },
+    {
+      "fold": 2,
+      "n_train_records": 28,
+      "n_val_records": 14,
+      "n_train_windows": 931,
+      "n_val_windows": 495,
+      "val_cells_covered": [
+        "Ball@0.007",
+        "Ball@0.014",
+        "Ball@0.021",
+        "IR@0.007",
+        "IR@0.014",
+        "IR@0.021",
+        "Normal@None",
+        "OR@12@0.007",
+        "OR@12@0.021",
+        "OR@3@0.007",
+        "OR@3@0.021",
+        "OR@6@0.007",
+        "OR@6@0.014",
+        "OR@6@0.021"
+      ],
+      "n_val_cells": 14,
+      "val_records": [
+        "Ball/0007/B007_2.mat",
+        "Ball/0014/B014_3.mat",
+        "Ball/0021/B021_0.mat",
+        "Inner Race/0007/IR007_1.mat",
+        "Inner Race/0014/IR014_3.mat",
+        "Inner Race/0021/IR021_0.mat",
+        "Normal Baseline/normal_1.mat",
+        "Outer Race/Centered/0007/OR007@6_0.mat",
+        "Outer Race/Centered/0014/OR014@6_2.mat",
+        "Outer Race/Centered/0021/OR021@6_3.mat",
+        "Outer Race/Opposite/0007/OR007@12_2.mat",
+        "Outer Race/Opposite/0021/OR021@12_1.mat",
+        "Outer Race/Orthogonal/0007/146.mat",
+        "Outer Race/Orthogonal/0021/249.mat"
+      ],
+      "state_accuracy": 0.9576,
+      "state_macro_f1": 0.9388,
+      "size_accuracy": 0.8462,
+      "size_n_windows": 377
+    },
+    {
+      "fold": 3,
+      "n_train_records": 28,
+      "n_val_records": 14,
+      "n_train_windows": 931,
+      "n_val_windows": 495,
+      "val_cells_covered": [
+        "Ball@0.007",
+        "Ball@0.014",
+        "Ball@0.021",
+        "IR@0.007",
+        "IR@0.014",
+        "IR@0.021",
+        "Normal@None",
+        "OR@12@0.007",
+        "OR@12@0.021",
+        "OR@3@0.007",
+        "OR@3@0.021",
+        "OR@6@0.007",
+        "OR@6@0.014",
+        "OR@6@0.021"
+      ],
+      "n_val_cells": 14,
+      "val_records": [
+        "Ball/0007/B007_3.mat",
+        "Ball/0014/B014_0.mat",
+        "Ball/0021/B021_1.mat",
+        "Inner Race/0007/IR007_2.mat",
+        "Inner Race/0014/IR014_1.mat",
+        "Inner Race/0021/IR021_2.mat",
+        "Normal Baseline/normal_3.mat",
+        "Outer Race/Centered/0007/OR007@6_1.mat",
+        "Outer Race/Centered/0014/OR014@6_3.mat",
+        "Outer Race/Centered/0021/OR021@6_0.mat",
+        "Outer Race/Opposite/0007/OR007@12_0.mat",
+        "Outer Race/Opposite/0021/OR021@12_2.mat",
+        "Outer Race/Orthogonal/0007/147.mat",
+        "Outer Race/Orthogonal/0021/246.mat"
+      ],
+      "state_accuracy": 1.0,
+      "state_macro_f1": 1.0,
+      "size_accuracy": 0.8674,
+      "size_n_windows": 377
+    }
+  ],
+  "cnn_state": {
+    "mean": 0.9859,
+    "std_pop": 0.02,
+    "std_sample": 0.0245,
+    "values": [
+      1.0,
+      0.9576,
+      1.0
+    ]
+  },
+  "cnn_size": {
+    "mean": 0.8754,
+    "std_pop": 0.0276,
+    "std_sample": 0.0339,
+    "values": [
+      0.9125,
+      0.8462,
+      0.8674
+    ]
+  },
+  "rf_folds": [
+    {
+      "fold": 1,
+      "n_val_records": 14,
+      "n_val_windows": 436,
+      "n_val_fault_windows": 377,
+      "state_accuracy": 1.0,
+      "size_accuracy": 1.0,
+      "joint_accuracy": 1.0,
+      "val_records": [
+        "Ball/0007/B007_1.mat",
+        "Ball/0014/B014_2.mat",
+        "Ball/0021/B021_3.mat",
+        "Inner Race/0007/IR007_0.mat",
+        "Inner Race/0014/IR014_2.mat",
+        "Inner Race/0021/IR021_3.mat",
+        "Normal Baseline/normal_0.mat",
+        "Outer Race/Centered/0007/OR007@6_2.mat",
+        "Outer Race/Centered/0014/OR014@6_1.mat",
+        "Outer Race/Centered/0021/OR021@6_2.mat",
+        "Outer Race/Opposite/0007/OR007@12_1.mat",
+        "Outer Race/Opposite/0021/OR021@12_3.mat",
+        "Outer Race/Orthogonal/0007/144.mat",
+        "Outer Race/Orthogonal/0021/247.mat"
+      ]
+    },
+    {
+      "fold": 2,
+      "n_val_records": 14,
+      "n_val_windows": 495,
+      "n_val_fault_windows": 377,
+      "state_accuracy": 0.9919,
+      "size_accuracy": 0.9841,
+      "joint_accuracy": 0.9818,
+      "val_records": [
+        "Ball/0007/B007_2.mat",
+        "Ball/0014/B014_3.mat",
+        "Ball/0021/B021_0.mat",
+        "Inner Race/0007/IR007_1.mat",
+        "Inner Race/0014/IR014_3.mat",
+        "Inner Race/0021/IR021_0.mat",
+        "Normal Baseline/normal_1.mat",
+        "Outer Race/Centered/0007/OR007@6_0.mat",
+        "Outer Race/Centered/0014/OR014@6_2.mat",
+        "Outer Race/Centered/0021/OR021@6_3.mat",
+        "Outer Race/Opposite/0007/OR007@12_2.mat",
+        "Outer Race/Opposite/0021/OR021@12_1.mat",
+        "Outer Race/Orthogonal/0007/146.mat",
+        "Outer Race/Orthogonal/0021/249.mat"
+      ]
+    },
+    {
+      "fold": 3,
+      "n_val_records": 14,
+      "n_val_windows": 495,
+      "n_val_fault_windows": 377,
+      "state_accuracy": 0.9717,
+      "size_accuracy": 0.9496,
+      "joint_accuracy": 0.9414,
+      "val_records": [
+        "Ball/0007/B007_3.mat",
+        "Ball/0014/B014_0.mat",
+        "Ball/0021/B021_1.mat",
+        "Inner Race/0007/IR007_2.mat",
+        "Inner Race/0014/IR014_1.mat",
+        "Inner Race/0021/IR021_2.mat",
+        "Normal Baseline/normal_3.mat",
+        "Outer Race/Centered/0007/OR007@6_1.mat",
+        "Outer Race/Centered/0014/OR014@6_3.mat",
+        "Outer Race/Centered/0021/OR021@6_0.mat",
+        "Outer Race/Opposite/0007/OR007@12_0.mat",
+        "Outer Race/Opposite/0021/OR021@12_2.mat",
+        "Outer Race/Orthogonal/0007/147.mat",
+        "Outer Race/Orthogonal/0021/246.mat"
+      ]
+    }
+  ],
+  "rf_state": {
+    "mean": 0.9879,
+    "std_pop": 0.0119,
+    "std_sample": 0.0146,
+    "values": [
+      1.0,
+      0.9919,
+      0.9717
+    ]
+  },
+  "rf_size": {
+    "mean": 0.9779,
+    "std_pop": 0.021,
+    "std_sample": 0.0258,
+    "values": [
+      1.0,
+      0.9841,
+      0.9496
+    ]
+  },
+  "rf_joint": {
+    "mean": 0.9744,
+    "std_pop": 0.0245,
+    "std_sample": 0.03,
+    "values": [
+      1.0,
+      0.9818,
+      0.9414
+    ]
+  },
+  "size_diff": {
+    "mean": 0.1025,
+    "std_pop": 0.0251,
+    "std_sample": 0.0307,
+    "values": [
+      0.0875,
+      0.1379,
+      0.0822
+    ]
+  },
+  "paired_sign_test": {
+    "rf_wins": 3,
+    "cnn_wins": 0,
+    "two_sided_exact_p": 0.25
+  },
+  "paired_t_test": {
+    "t_df2": 5.7767
+  },
+  "note": "CNN 与 RF 均在每折训练子集内重估标准化统计量；同一确定性轮转划分。",
+  "paired_state_accuracy": {
+    "cnn_mean": 0.9859,
+    "cnn_std_pop": 0.02,
+    "rf_mean": 0.9879,
+    "rf_std_pop": 0.0119,
+    "diff_folds": [
+      0.0,
+      0.0343,
+      -0.0283
+    ],
+    "diff_mean": 0.002,
+    "paired_t_df2": 0.1105,
+    "paired_t_p": 0.9221,
+    "sign_rf_wins": 1,
+    "sign_exact_p": 1.0
+  },
+  "paired_size_accuracy": {
+    "cnn_mean": 0.8754,
+    "cnn_std_pop": 0.0276,
+    "rf_mean": 0.9779,
+    "rf_std_pop": 0.021,
+    "diff_folds": [
+      0.0875,
+      0.1379,
+      0.0822
+    ],
+    "diff_mean": 0.1025,
+    "paired_t_df2": 5.7767,
+    "paired_t_p": 0.0287,
+    "sign_rf_wins": 3,
+    "sign_exact_p": 0.25
+  },
+  "paired_joint_accuracy": {
+    "cnn_mean": 0.902,
+    "cnn_std_pop": 0.0171,
+    "rf_mean": 0.9744,
+    "rf_std_pop": 0.0245,
+    "diff_folds": [
+      0.0757,
+      0.099,
+      0.0424
+    ],
+    "diff_mean": 0.0724,
+    "paired_t_df2": 4.4062,
+    "paired_t_p": 0.0478,
+    "sign_rf_wins": 3,
+    "sign_exact_p": 0.25
+  },
+  "cnn_fold_metrics": [
+    {
+      "fold": 1,
+      "state_accuracy": 1.0,
+      "size_accuracy": 0.9125,
+      "joint_accuracy": 0.9243
+    },
+    {
+      "fold": 2,
+      "state_accuracy": 0.9576,
+      "size_accuracy": 0.8462,
+      "joint_accuracy": 0.8828
+    },
+    {
+      "fold": 3,
+      "state_accuracy": 1.0,
+      "size_accuracy": 0.8674,
+      "joint_accuracy": 0.899
+    }
+  ]
+}
