@@ -28,6 +28,7 @@ from sklearn.model_selection import StratifiedGroupKFold
 
 from bfda.config import MODELS_DIR, REPORTS_DIR
 from bfda.data.windows import SIZE_CLASSES, build_window_set, load_manifest, subset_by_records
+from .eval_consistency import state_eval_block
 from .multitask import N_SIZE, N_STATE, SIZE_NAMES, STATE_NAMES, CNN1DMultiHead, count_params
 
 SEED = 42
@@ -127,6 +128,8 @@ def evaluate(ws, probs_state: np.ndarray, probs_size: np.ndarray) -> dict:
     """整体 + 逐记录两层评估。"""
 
     pred_state = probs_state.argmax(1)
+    # —— 类别分布与混淆矩阵一律由 y_true 派生，并强制自洽 ——
+    _state = state_eval_block(ws.y_state, pred_state, N_STATE, STATE_NAMES)
     out: dict = {
         "n_windows": int(len(pred_state)),
         "n_records": int(ws.n_records),
@@ -140,6 +143,19 @@ def evaluate(ws, probs_state: np.ndarray, probs_size: np.ndarray) -> dict:
                 target_names=list(STATE_NAMES), zero_division=0, output_dict=True),
         },
     }
+    # 论文 1.1 的测试集构成只能取 class_counts_true；
+    # class_counts_pred 仅供对照，confusion_axes 写明行列含义防止读反。
+    # accuracy / labels 一并改由 _state 提供，避免同一指标出现两条计算路径。
+    out["state"].update({
+        "labels": _state["labels"],
+        "confusion": _state["confusion"],
+        "confusion_axes": _state["confusion_axes"],
+        "class_counts_true": _state["class_counts_true"],
+        "class_counts_pred": _state["class_counts_pred"],
+        "n_windows": _state["n_windows"],
+        "n_correct": _state["n_correct"],
+        "accuracy": _state["accuracy"],
+    })
     fault = ws.y_size >= 0
     pred_size = probs_size.argmax(1)
     if fault.any():
